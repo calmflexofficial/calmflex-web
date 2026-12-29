@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { CartItem, Product } from '../types/product';
 
 const CART_KEY = 'calmflex-cart';
@@ -30,6 +30,17 @@ const CartContext = createContext<CartContextValue | null>(null);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>(readCart);
   const [notice, setNotice] = useState('');
+
+  useEffect(() => {
+    const syncCart = (event: StorageEvent) => {
+      if (event.key === CART_KEY || event.key === null) {
+        setItems(readCart());
+      }
+    };
+
+    window.addEventListener('storage', syncCart);
+    return () => window.removeEventListener('storage', syncCart);
+  }, []);
 
   const persist = (next: CartItem[]) => {
     setItems(next);
