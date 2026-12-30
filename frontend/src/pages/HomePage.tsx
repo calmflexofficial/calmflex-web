@@ -60,9 +60,9 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="hero-categories" aria-label="Shop by collection">
-            <Link to="/products">Wellness <span>↗</span></Link>
-            <Link to="/products">Beauty &amp; care <span>↗</span></Link>
-            <Link to="/products">Fitness &amp; movement <span>↗</span></Link>
+            <Link to="/products?category=wellness">Wellness <span>↗</span></Link>
+            <Link to="/products?category=beauty">Beauty &amp; care <span>↗</span></Link>
+            <Link to="/products?category=fitness">Fitness &amp; movement <span>↗</span></Link>
           </div>
         </div>
         <div className="hero-art hero-product-art">
