@@ -18,9 +18,6 @@ export default function Layout() {
 
   return (
     <>
-      <div className="announcement">
-        A LITTLE EXTRA CARE, DELIVERED FREE ON ORDERS ABOVE <strong>₹499</strong>
-      </div>
       <div className="header-bar">
         <header className="site-header">
           <button
