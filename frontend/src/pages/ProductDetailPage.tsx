@@ -17,7 +17,7 @@ export default function ProductDetailPage() {
   const checkDelivery = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setDeliveryMessage(/^\d{6}$/.test(pin)
-      ? `PIN ${pin} is formatted correctly. Delivery availability will be confirmed at checkout.`
+      ? `PIN ${pin} has the right 6-digit format. Delivery serviceability is not checked on this page yet.`
       : 'Enter a valid 6-digit PIN code.');
   };
 
@@ -62,7 +62,7 @@ export default function ProductDetailPage() {
             <button className="button button-outline" type="button" onClick={buyNow}>Buy now <span>↗</span></button>
           </div>
           <form className="delivery-check" onSubmit={checkDelivery}>
-            <label htmlFor="delivery-pin">Check delivery details</label>
+            <label htmlFor="delivery-pin">Check 6-digit PIN format</label>
             <div className="delivery-check-row">
               <input id="delivery-pin" inputMode="numeric" autoComplete="postal-code" maxLength={6} pattern="[0-9]{6}" placeholder="Enter 6-digit PIN" value={pin} onChange={(event) => { setPin(event.target.value.replace(/\D/g, '').slice(0, 6)); setDeliveryMessage(''); }} required />
               <button type="submit">Check</button>
