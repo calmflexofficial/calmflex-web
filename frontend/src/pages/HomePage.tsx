@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import Particles from '../components/Particles';
-import SpecularButton from '../components/SpecularButton';
 import { featuredProducts } from '../data/products';
 
 const logo = '/assets/calmflex-logo.jpg';
@@ -41,37 +39,44 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="hero">
-        <Particles count={200} speed={1} interactive />
+      <section className="hero hero-editorial">
         <div className="hero-copy">
-          <p className="eyebrow">Relax · Revive · Renew</p>
+          <p className="eyebrow">Wellness, at your own pace</p>
           <h1>
-            Soften the day.
+            Make room for
             <br />
-            <em>Stretch into calm.</em>
+            <em>feeling good.</em>
           </h1>
           <p className="hero-text">
-            Five everyday essentials to start with — then explore the full CalmFlex collection when
-            you are ready.
+            Thoughtful little tools for everyday care, movement, and moments to reset.
+            Find a ritual that fits your day.
           </p>
           <div className="hero-actions">
-            <SpecularButton type="button" onClick={() => { window.location.href = '/products'; }}>
-              Explore products
-            </SpecularButton>
+            <Link className="button button-dark" to="/products">
+              Shop the collection <span>↗</span>
+            </Link>
             <Link className="text-link" to="/why-calmflex">
-              Why CalmFlex <span>→</span>
+              Get to know CalmFlex <span>→</span>
             </Link>
           </div>
+          <div className="hero-categories" aria-label="Shop by collection">
+            <Link to="/products">Wellness <span>↗</span></Link>
+            <Link to="/products">Beauty &amp; care <span>↗</span></Link>
+            <Link to="/products">Fitness &amp; movement <span>↗</span></Link>
+          </div>
         </div>
-        <div className="hero-art" aria-label="CalmFlex lotus logo">
-          <div className="orb orb-a" />
-          <div className="orb orb-b" />
-          <div className="swoosh" />
-          <span className="sparkle" aria-hidden="true">✦</span>
-          <img className="hero-logo" src={logo} alt="CalmFlex lotus mark" />
+        <div className="hero-art hero-product-art">
+          <div className="hero-product-glow" />
+          <span className="hero-side-note">A SMALL PAUSE, JUST FOR YOU</span>
+          <img className="hero-product-image" src="/assets/red-scalp-massager.png" alt="CalmFlex 3-in-1 Scalp Comb" />
+          <div className="hero-product-caption">
+            <span>THE DAILY RESET</span>
+            <strong>3-in-1 Scalp Comb</strong>
+            <Link to="/products/scalp-massager">Meet your new ritual <span>↗</span></Link>
+          </div>
+          <span className="hero-stamp" aria-hidden="true">CALM<br />YOUR<br />RITUAL</span>
         </div>
       </section>
-
       <section className="trust-bar">
         <div><span className="trust-icon">✦</span>Premium quality</div>
         <div><span className="trust-icon">◌</span>Everyday wellness</div>
