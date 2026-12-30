@@ -1855,3 +1855,162 @@ footer small { white-space: nowrap; }
 .product-card:hover .real-product-image { transform: scale(1.055); }
 .button, .add-button, .icon-button { transition: transform 200ms ease, background-color 200ms ease, box-shadow 200ms ease, border-color 200ms ease; }
 .button:hover, .add-button:hover, .icon-button:hover { transform: translateY(-2px); }
+
+
+/* Page-level finishing details */
+.shop-intro {
+  min-height: 176px;
+  padding: 22px 0 30px;
+}
+.shop-intro > p { max-width: 360px; }
+.shop-controls { gap: 14px; }
+.shop-search {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  max-width: 320px;
+  padding: 0 16px;
+}
+.shop-search input { min-height: 42px; }
+.catalog-filters { flex-wrap: wrap; }
+.catalog-filter { padding: 9px 14px; transition: background-color 180ms ease, color 180ms ease; }
+.product-layout { align-items: center; gap: clamp(32px, 7vw, 96px); }
+.detail-visual {
+  aspect-ratio: 1 / 1.06;
+  min-height: 0;
+}
+.detail-copy {
+  background: var(--white);
+  border: 1px solid rgba(39, 55, 43, 0.08);
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 42px);
+}
+.detail-copy .eyebrow { margin-bottom: 12px; }
+.buy-row { align-items: center; }
+.buy-row .button { align-items: center; min-height: 48px; }
+.delivery-check { border-top-color: var(--line); }
+.delivery-check-row { overflow: hidden; }
+.detail-service-note { background: #f0f1e9; border-radius: 10px; padding: 11px 13px; }
+
+.cart-page { padding-top: 54px; }
+.cart-layout { align-items: start; }
+.cart-list { border-top: 0; }
+.cart-summary { position: sticky; top: 104px; }
+.cart-summary h2 {
+  color: var(--teal-ink);
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0 0 22px;
+}
+.cart-summary .checkout-button {
+  align-items: center;
+  display: flex;
+  margin-top: 18px;
+  width: 100%;
+}
+.cart-row-image { height: 88px; width: 88px; }
+.row-remove { color: #777b70; }
+.checkout-panel h2 {
+  color: var(--teal-ink);
+  font: 600 clamp(30px, 4vw, 44px)/1 'Cormorant Garamond', Georgia, serif;
+  margin: 0;
+}
+.checkout-form { gap: 18px 24px; }
+.checkout-form label { color: #536352; font-weight: 500; }
+.checkout-form input { background: #f8f7f2; border: 1px solid var(--line); padding: 12px 14px; }
+.payment-box { background: transparent; border-top: 1px solid var(--line); border-radius: 0; }
+.payment-box > p { color: var(--teal-ink); font-weight: 600; }
+.payment-options label { background: #f8f7f2; }
+.payment-options label:has(input:checked) { border-color: var(--leaf-deep); color: var(--teal-deep); }
+
+.why-hero {
+  max-width: 1060px;
+  padding: clamp(64px, 9vw, 116px) clamp(20px, 5vw, 76px) 32px;
+}
+.why-hero h1 { color: var(--teal-ink); font-size: clamp(52px, 7vw, 88px); }
+.why-hero h1 em { background: none; color: var(--leaf-deep); }
+.why-hero .hero-text { max-width: 560px; }
+.why-reasons { padding-top: 26px; }
+.reason-grid { gap: 14px; }
+.reason-card {
+  background: var(--white);
+  border: 1px solid rgba(39, 55, 43, 0.09);
+  border-radius: 18px;
+  padding: clamp(20px, 3vw, 32px);
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.reason-card:hover { box-shadow: 0 18px 42px rgba(39, 55, 43, 0.09); transform: translateY(-3px); }
+.reason-card span {
+  align-items: center;
+  background: #e8ede2;
+  border-radius: 50%;
+  color: var(--teal-deep);
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+.reason-card h2 { color: var(--teal-ink); }
+
+.auth-page {
+  max-width: 1280px;
+  min-height: calc(100vh - 180px);
+  padding: 42px clamp(20px, 5vw, 76px) 90px;
+}
+.auth-brand { padding: clamp(28px, 6vw, 72px); }
+.auth-brand img {
+  background: rgba(255, 254, 250, 0.82);
+  box-shadow: 0 18px 46px rgba(39, 55, 43, 0.09);
+}
+.auth-brand h1 { color: var(--teal-ink); }
+.auth-card { padding: clamp(28px, 5vw, 64px); }
+.auth-form { gap: 20px; }
+.auth-form label { color: #536352; }
+.auth-form input { background: #f8f7f2; border: 1px solid var(--line); border-radius: 9px; padding: 12px 14px; }
+.auth-form .button { align-items: center; min-height: 48px; }
+.auth-switch a { text-decoration: underline; text-underline-offset: 3px; }
+
+.account-page { padding-top: 58px; }
+.account-orders { border-top: 1px solid var(--line); margin-top: 10px; }
+.account-section-heading { padding: 22px 0; }
+.account-section-heading h2 { color: var(--teal-ink); }
+.account-section-heading a { font-weight: 600; }
+.account-order { gap: 12px 24px; }
+.account-order > div:first-child { justify-content: space-between; }
+.account-order time { white-space: nowrap; }
+.account-signed-out { background: #eeefe7; border-radius: 22px; margin-top: 52px; padding: clamp(28px, 5vw, 58px); }
+.account-signed-out h1 { max-width: 12ch; }
+
+.admin-page { padding-top: 48px; }
+.admin-header { align-items: center; }
+.admin-order-list { padding-bottom: 30px; }
+.admin-order-card { border-radius: 16px; }
+.admin-order-actions select, .admin-order-actions input, .admin-order-actions textarea {
+  background: #f8f7f2;
+  border-radius: 8px;
+}
+.admin-save { min-height: 42px; }
+
+@media (max-width: 800px) {
+  .shop-intro { min-height: 0; padding-top: 10px; }
+  .shop-controls { align-items: stretch; }
+  .shop-search { max-width: none; width: 100%; }
+  .catalog-filters { flex-wrap: nowrap; padding: 3px 0; }
+  .catalog-filter { flex: 0 0 auto; }
+  .product-layout { gap: 24px; }
+  .detail-copy { padding: 22px; }
+  .cart-page { padding-top: 36px; }
+  .cart-summary { position: static; }
+  .cart-row { grid-template-columns: 68px minmax(0, 1fr) auto; }
+  .cart-row-image { height: 68px; width: 68px; }
+  .cart-row > strong { grid-column: 2; }
+  .cart-row .row-remove { grid-column: 3; grid-row: 2; }
+  .checkout-form { display: grid; grid-template-columns: 1fr; }
+  .checkout-form .full-field { grid-column: auto; }
+  .why-hero { padding-top: 50px; }
+  .why-hero h1 { font-size: clamp(48px, 12vw, 68px); }
+  .auth-page { padding: 22px 5vw 60px; }
+  .auth-brand, .auth-card { padding: 28px 8%; }
+  .account-signed-out { margin-top: 24px; }
+}
