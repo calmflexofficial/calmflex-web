@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { categoryLabels, products } from '../data/products';
 import type { ProductCategory } from '../types/product';
@@ -12,7 +13,9 @@ const filters: Array<{ id: 'all' | ProductCategory; label: string }> = [
 
 export default function ProductsPage() {
   const [query, setQuery] = useState('');
-  const [filter, setFilter] = useState<(typeof filters)[number]['id']>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const categoryParam = searchParams.get('category');
+  const filter = filters.find((item) => item.id === categoryParam)?.id || 'all';
   const [sort, setSort] = useState('featured');
 
   const catalog = useMemo(() => {
@@ -21,6 +24,7 @@ export default function ProductsPage() {
       const haystack = `${product.name} ${product.description}`.toLowerCase();
       return matchesFilter && haystack.includes(query.trim().toLowerCase());
     });
+    if (sort === 'featured') next.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
     if (sort === 'price-low') next.sort((a, b) => a.price - b.price);
     if (sort === 'price-high') next.sort((a, b) => b.price - a.price);
     if (sort === 'name') next.sort((a, b) => a.name.localeCompare(b.name));
@@ -55,7 +59,7 @@ export default function ProductsPage() {
               key={item.id}
               className={`catalog-filter${filter === item.id ? ' active' : ''}`}
               type="button"
-              onClick={() => setFilter(item.id)}
+              onClick={() => setSearchParams(item.id === 'all' ? {} : { category: item.id }, { replace: true })}
             >
               {item.label}
             </button>
