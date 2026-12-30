@@ -64,7 +64,14 @@ export default function AccountPage() {
             <div><strong>Order {order.id.slice(0, 8).toUpperCase()}</strong><time dateTime={order.createdAt}>{new Date(order.createdAt).toLocaleDateString('en-IN')}</time></div>
             <p>{order.items.map((item) => `${item.quantity} × ${item.name}`).join(', ')}</p>
             <div><span className="order-status">{order.status === 'pending_payment' ? 'payment pending' : order.fulfillmentStatus.replace('_', ' ')}</span><strong>{money(order.total)}</strong></div>
-            {order.trackingNumber && <p className="account-tracking">Tracking: {order.trackingCarrier} · {order.trackingNumber}</p>}
+            {order.trackingNumber && (
+              <p className="account-tracking">
+                Tracking: {order.trackingCarrier} · {order.trackingNumber}
+                {order.trackingCarrier.toLowerCase().includes('delhivery') && (
+                  <> · <a href="https://www.delhivery.com/tracking" target="_blank" rel="noreferrer">Track with Delhivery ↗</a></>
+                )}
+              </p>
+            )}
           </article>
         ))}
       </section>
